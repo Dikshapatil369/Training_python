@@ -1,151 +1,128 @@
-"""
-m1=int(input("enter marks 1 :"))
-m2=int(input("enter marks 2 :"))
-m3=int(input("enter marks 3 :"))
-attent=float(input("Enter u r Attendence"))
-soprt=input("are u play sport or not please enter y or n")
-if sport=='y':
-    print("add 2 % extra")
-    
-total=m1+m2+m3
-percent=total/3
-print(percent)
-if attent
-"""
-"""
-sal=int(input("Enter salary"))
+# ==========================================
+# PYTHON PRACTICE PROGRAM (CLEAN + CORRECT)
+# ==========================================
+
+# ---------- 1. Student Marks + Attendance + Sports ----------
+
+m1 = int(input("Enter marks 1: "))
+m2 = int(input("Enter marks 2: "))
+m3 = int(input("Enter marks 3: "))
+
+attendance = float(input("Enter your attendance (%): "))
+sport = input("Do you play sports? (y/n): ")
+
+# Calculate total and percentage
+total = m1 + m2 + m3
+percent = total / 3
+
+# Add bonus if student plays sports
+if sport == 'y':
+    print("2% extra added for sports")
+    percent += 2
+
+print("Percentage =", percent)
+
+# Check attendance condition
+if attendance >= 75:
+    print("Eligible based on attendance")
+else:
+    print("Low attendance")
+
+
+# ---------- 2. Salary Calculation ----------
+
+sal = int(input("\nEnter salary: "))
+
+# Apply different HRA and DA based on salary
 if sal > 10000:
-    hra=sal*0.4
-    da=sal*0.09
-    print("hra ",hra,"da ",da)
-    gsal=sal+hra+da
-    print("gross salary :",gsal)
+    hra = sal * 0.4
+    da = sal * 0.09
 else:
-    hra=sal*0.3
-    da=sal*0.11
-    print("hra ",hra,"da ",da)
-    gsal=sal+hra+da
-    print("gross salary :",gsal)
-"""
-"""
-num = int(input("enter number"))
+    hra = sal * 0.3
+    da = sal * 0.11
+
+gross_salary = sal + hra + da
+
+print("HRA =", hra)
+print("DA =", da)
+print("Gross Salary =", gross_salary)
+
+
+# ---------- 3. Positive / Negative / Zero ----------
+
+num = int(input("\nEnter a number: "))
+
 if num > 0:
-    set=1
+    result = 1
 elif num < 0:
-    set=-1
-else :
-    set=0
-print(set)
-
-"""
-"""
-m1=int(input("enter mark"))
-m2=int(input("enter mark"))
-m3=int(input("enter mark"))
-total=m1+m2+m3
-result=total*0.3
-print(result)
-if result < 0 or result > 40:
-    print("Congrats !!! u r fail")
-elif result <= 40 or result >50:
-    print("U r pass ")
-elif result <= 50 or result > 60:
-    print("grade c")
-elif result <=60 or result >70:
-    print("grade b")
-elif result <= 70 or result > 80:
-    print("grade a")
-elif result <= 80 or result > 100:
-    print("distinct")
-"""
-"""
-x=32
-print("hii") if x < 20 else print("byee")
-print("even") if x %2==0 else print("byee")
-"""
-"""
-no=15
-if no > 20 :
-    print("grater")
-elif no <10 :
-    print("smaller")
+    result = -1
 else:
-    print("between")
+    result = 0
 
-print("greater ") if no >20 else print("between ") if no > 10 else print("smaller")
-per = int(input("enter percent"))
-print("distinct") if per >75 or per <= 100 else("fail ") if per > 40 else print("pass")
+print("Result =", result)
 
-"""
 
+# ---------- 4. Grade System (FIXED LOGIC) ----------
 
+m1 = int(input("\nEnter mark 1: "))
+m2 = int(input("Enter mark 2: "))
+m3 = int(input("Enter mark 3: "))
 
+total = m1 + m2 + m3
+percent = total / 3
 
+print("Percentage =", percent)
 
+# Correct grading conditions
+if percent < 40:
+    print("Fail")
+elif percent < 50:
+    print("Pass")
+elif percent < 60:
+    print("Grade C")
+elif percent < 70:
+    print("Grade B")
+elif percent < 80:
+    print("Grade A")
+else:
+    print("Distinction")
 
 
+# ---------- 5. Short If (Ternary Operator) ----------
 
+x = 32
 
+# Simple if-else in one line
+print("\nSmall check:", "hii" if x < 20 else "byee")
 
+# Even or odd
+print("Even" if x % 2 == 0 else "Odd")
 
 
+# ---------- 6. Number Range Check ----------
 
+no = 15
 
+# Normal if-elif
+if no > 20:
+    print("\nGreater")
+elif no < 10:
+    print("Smaller")
+else:
+    print("Between")
 
+# Same logic using ternary operator
+print("Greater" if no > 20 else "Between" if no > 10 else "Smaller")
 
 
+# ---------- 7. Percentage Classification (FIXED) ----------
 
+per = int(input("\nEnter percentage: "))
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# Correct condition (your earlier logic was wrong)
+if per > 75 and per <= 100:
+    print("Distinction")
+elif per > 40:
+    print("Pass")
+else:
+    print("Fail")
