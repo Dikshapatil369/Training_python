@@ -1,266 +1,175 @@
-#if "hello":
- #   print("hii")
-#else:
-#    print("hello")
-    
-#if None:
- #   print("hii")
-#else:
- #   print("hello")
-    
-#if "none":
- #   print("hii")
-#else:
- #   print("hello")
+# ================================
+# PYTHON PRACTICE PROGRAM (CLEAN)
+# ================================
 
-#Question 1
+# ---------- 1. Truthy & Falsy Examples ----------
+
+# Non-empty string → True
+if "hello":
+    print("Case 1 Output: hii")
+else:
+    print("Case 1 Output: hello")
+
+# None → False
+if None:
+    print("Case 2 Output: hii")
+else:
+    print("Case 2 Output: hello")
+
+# Any non-empty string → True
+if "none":
+    print("Case 3 Output: hii")
+else:
+    print("Case 3 Output: hello")
 
 
-#a=int(input("enter the percentage :"))
-#if a>=40:
- #   print("pass")
-#else:
- #   print("fail")
+# ---------- 2. Pass / Fail Program ----------
+
+percentage = int(input("\nEnter percentage: "))
+
+if percentage >= 40:
+    print("Result: Pass")
+else:
+    print("Result: Fail")
 
 
-#Q 2:
-"""
-a=input("enter gender :")
+# ---------- 3. Gender Check ----------
 
-if a == 'm':
+gender = input("\nEnter gender (m/f): ")
+
+if gender == 'm':
     print("Male")
-elif a == 'f':
+elif gender == 'f':
     print("Female")
-
-#Q3
-kilo=int(input("enter kilometer"))
-last_kilo=int(input("Enter the last service kilometer"))
-diff=kilo-last_kilo
-if diff >=10000:
-    print("please service your car")
 else:
-    print("No service is required htis time")
-"""
-"""
-print("hello","raj","student",sep="~")
-print("hii","hello","welcome")
-print("hii","hello","welcome",end=" ")
-print("hii","hello","welcome",end="\n")
-"""
-"""
-import sys
-print("hello student",file=sys.stdout)
+    print("Invalid input")
 
-f=open("stud.txt","w")
-print("Welcome to Golden batch ", file=f)
-"""
-"""
-import time
-print("Starting.......",end=" ",flush=False)
-time.sleep(4)
-print("Done........")
-"""
-#Q
-"""
-a=int(input("Enter price of p1"))
-b=int(input("Enter price of p2"))
-c=int(input("Enter price of p3"))
 
-total=a+b+c
-print("total is ",total)
-if total<500:
-    
-    print("10 % discount",total*0.1)
-    print("final price :",total-total*0.1)
+# ---------- 4. Car Service Reminder ----------
+
+current_km = int(input("\nEnter current kilometer: "))
+last_service = int(input("Enter last service kilometer: "))
+
+# Calculate difference
+diff = current_km - last_service
+
+if diff >= 10000:
+    print("Please service your car")
 else:
-    print("30 % discount", total*0.3)
-    print("final price is : ",total-total*0.3)
-"""
-"""
-year=int(input(" enter the year of exprience"))
-sal=int(input("enter current salary"))
-if year>5:
-    print("10 % percent bonus approved")
-    bouns_sal=sal+sal*0.1
-    print("final salary ; ",  bouns_sal)
-else:
-    print("no bonus approved")
+    print("No service required this time")
 
-if "apple">"bana":
-    print("hiiii")
-else:
-    print("hello")
-"""
-#a=90
-#b=91
-""" diff indexing duplicte slicing mutable """
-"""
-l1=[1,2,3,4]
-l2=[100,200,300]
 
+# ---------- 5. Discount Calculator ----------
+
+p1 = int(input("\nEnter price of product 1: "))
+p2 = int(input("Enter price of product 2: "))
+p3 = int(input("Enter price of product 3: "))
+
+total = p1 + p2 + p3
+print("Total =", total)
+
+# Apply discount based on total amount
+if total < 500:
+    discount = total * 0.10   # 10% discount
+else:
+    discount = total * 0.30   # 30% discount
+
+final_price = total - discount
+
+print("Discount =", discount)
+print("Final Price =", final_price)
+
+
+# ---------- 6. Salary Bonus ----------
+
+years = int(input("\nEnter years of experience: "))
+salary = int(input("Enter current salary: "))
+
+if years > 5:
+    bonus = salary * 0.10
+    print("Bonus Approved")
+    print("Final Salary =", salary + bonus)
+else:
+    print("No bonus approved")
+
+
+# ---------- 7. String Comparison ----------
+
+# Lexicographical comparison (dictionary order)
+if "apple" > "banana":
+    print("String Compare Output: hii")
+else:
+    print("String Compare Output: hello")
+
+
+# ---------- 8. List Operations ----------
+
+l1 = [1, 2, 3, 4]
+l2 = [100, 200, 300]
+
+# Add single element
 l1.append(56)
-print(l1)
+print("\nAfter append 56:", l1)
 
+# Add list as a single element
 l1.append(l2)
-print(l1)
+print("After append list:", l1)
 
+# Add elements of list individually
 l1.extend(l2)
-print(l1)
-"""
-""" tuple diff indexing duplicit slicing immutable"""
+print("After extend:", l1)
 
-"""
-l1=[1,2,3,4]
-print(id(l1))
-l1.append("hello")
-print(id(l1))
-"""
-"""
-t=(1,2,3,4,5)
-print(id(t))
-t=t+(12, )
-print(id(t))
-"""
-"""
-t=(12)
-print(type(t))
-t=(12,23,33 )
-print(type(t))
-"""
-"""
-a=[1,2,3]
-b=[1,2,3]
-c=a
-d=b.copy()
 
-print(a==b)
-print(a==c)
-print(a==d)
+# ---------- 9. Mutable vs Immutable ----------
 
-print(a is d)
-print(a is b)
-print(a is c)
-print(b is d)
+# List is mutable (same memory location)
+l = [1, 2, 3]
+print("\nList ID before:", id(l))
+l.append("hello")
+print("List ID after:", id(l))
 
-print(id(a))
-print(id(b))
-print(id(c))
-print(id(d))
-"""
-"""
-a=(1,2,3)
-b=(1,2,3)
-c=a
+# Tuple is immutable (new object created)
+t = (1, 2, 3)
+print("\nTuple ID before:", id(t))
+t = t + (12,)
+print("Tuple ID after:", id(t))
 
-print(a==b)
-print(a==c)
 
-print(a is b)
-print(a is c)
+# ---------- 10. Identity vs Equality ----------
 
-print(id(a))
-print(id(b))
-print(id(c))
-"""
-"""
-l=[1,2,3,4,5,"hello",89.9,True]
-print(l[0:-1:2])
-print(l[0:5])
-print(l[3:6])
-print(l[4])
-print(l[6])
-print(l)
-print(type(l))
-print(id(l))
-print(len(l))
-"""
-"""
-if 2 < 5 > 10 :
-    print("hii")
+a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+d = b.copy()
+
+print("\nEquality (==):")
+print(a == b)  # True (same values)
+print(a == c)  # True
+print(a == d)  # True
+
+print("\nIdentity (is):")
+print(a is b)  # False (different objects)
+print(a is c)  # True (same object)
+print(a is d)  # False
+
+
+# ---------- 11. List Slicing ----------
+
+lst = [1, 2, 3, 4, 5, "hello", 89.9, True]
+
+print("\nSlicing Examples:")
+print(lst[0:-1:2])  # step slicing
+print(lst[0:5])     # first 5 elements
+print(lst[3:6])     # index 3 to 5
+print(lst[4])       # single element
+print(lst[6])       # single element
+
+print("Length:", len(lst))
+
+
+# ---------- 12. Chained Comparison ----------
+
+if 2 < 5 > 10:
+    print("\nChained Comparison: hii")
 else:
-    print("byeee")
-"""
-
-
-             
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    print("\nChained Comparison: byeee")
