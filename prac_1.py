@@ -4,6 +4,7 @@
 
 # ---------- 1. Truthy & Falsy Examples ----------
 
+
 # Non-empty string → True
 if "hello":
     print("Case 1 Output: hii")
